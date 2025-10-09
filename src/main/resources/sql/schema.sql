@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS SPRING_AI_CHAT_MEMORY (
+    conversation_id VARCHAR(255) NOT NULL,
+    content VARCHAR(10000) NOT NULL,
+    type VARCHAR(50) NOT NULL,
+    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    PRIMARY KEY (conversation_id, timestamp)
+);
+
+CREATE INDEX IF NOT EXISTS idx_conversation_id ON SPRING_AI_CHAT_MEMORY(conversation_id);
+CREATE INDEX IF NOT EXISTS idx_timestamp ON SPRING_AI_CHAT_MEMORY(timestamp);

@@ -3,7 +3,7 @@
 An opinionated Spring Boot starter that demonstrates how to build a local Retrieval-Augmented Generation (RAG) chat experience backed by [Spring AI](https://spring.io/projects/spring-ai) and [Ollama](https://ollama.com/). The project showcases how to manage conversation sessions, persist short-term memory, and serve a lightweight web UI for interactive chatting with local LLMs.
 
 ## Features
-* __Chat sessions with memory__ — each conversation is tracked by `sessionId`, persisted via `ChatMemory`, and can be resumed at any time.
+* __Chat sessions with memory__ — each conversation is tracked by `sessionId`, persisted via `ChatMemory` (in-memory or HSQLDB), and can be resumed at any time.
 * __Ollama integration__ — the backend streams prompts to a locally hosted Ollama model (`qwen3:4b` by default) and returns responses to the UI.
 * __Thymeleaf web client__ — a minimal responsive UI served from `templates/chat.html` with dynamic interaction handled by `static/js/chat.js`.
 * __Clean Spring architecture__ — Kotlin-based controllers, services, repositories, and DTOs structured for clarity and easy extension.
@@ -12,7 +12,7 @@ An opinionated Spring Boot starter that demonstrates how to build a local Retrie
 ## Tech Stack
 * JVM: Kotlin 2.2, Spring Boot 3.5
 * AI: Spring AI ChatClient, ChatMemory, Ollama chat starter
-* Data storage: in-memory repositories for sessions and message windows
+* Data storage: in-memory or HSQLDB repositories for sessions and message windows
 * Frontend: Thymeleaf template, vanilla JavaScript, modern CSS
 * Build: Gradle, JUnit 5, MockMvc
 
@@ -22,7 +22,8 @@ An opinionated Spring Boot starter that demonstrates how to build a local Retrie
 * __`service/ChatService.kt`__ — core orchestrator for creating sessions, calling the LLM, and fetching history.
 * __`controller/ChatController.kt`__ — REST API exposing chat operations.
 * __`controller/PageController.kt`__ — serves the web UI shell.
-* __`repository/InMemoryChatSessionRepository.kt`__ — stores session metadata (IDs, names, timestamps).
+* __`repository/InMemoryChatSessionRepository.kt`__ — stores session metadata (IDs, names, timestamps) in memory.
+* __`repository/DatabaseChatSessionRepository.kt`__ — stores session metadata in HSQLDB.
 * __`templates/chat.html` & `static/js/chat.js`__ — render and drive the single-page chat experience.
 
 ## Project Structure
@@ -42,6 +43,8 @@ src/
         repository/
           ChatSessionRepository.kt
           InMemoryChatSessionRepository.kt
+          DatabaseChatSessionRepository.kt
+          JpaChatSessionRepository.kt
         service/
           ChatService.kt
           exception/SessionNotFoundException.kt
@@ -95,6 +98,7 @@ Override settings via JVM properties or environment variables, for example:
 
 * `SPRING_AI_OLLAMA_BASE_URL` — point to a remote Ollama host.
 * `SPRING_AI_OLLAMA_CHAT_OPTIONS_MODEL` — change the default model name.
+* `spring.jpa.hibernate.ddl-auto` — set to `update` to use HSQLDB persistence.
 
 For production, consider externalizing configuration (e.g., Docker secrets, `.env` files, or Spring Config Server).
 

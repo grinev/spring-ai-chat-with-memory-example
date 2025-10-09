@@ -6,4 +6,17 @@ spring:
       base-url: http://localhost:11434
       chat:
         options:
-          model: qwen3:4b
+          model: gemma3:4b
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  datasource:
+    url: jdbc:hsqldb:file:./data/chatdb
+    driverClassName: org.hsqldb.jdbcDriver
+    username: sa
+    password: password
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:sql/schema.sql
