@@ -1,10 +1,8 @@
 package ru.grinev.repository
 
-import org.springframework.stereotype.Repository
 import ru.grinev.model.ChatSession
 import java.util.concurrent.ConcurrentHashMap
 
-@Repository
 class InMemoryChatSessionRepository : ChatSessionRepository {
 
     private val storage = ConcurrentHashMap<String, ChatSession>()
