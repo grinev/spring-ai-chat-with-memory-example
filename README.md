@@ -1,4 +1,4 @@
-﻿# Spring AI Chat with Memory
+# Spring AI Chat with Memory
 
 An opinionated Spring Boot starter that demonstrates how to build a local Retrieval-Augmented Generation (RAG) chat experience backed by [Spring AI](https://spring.io/projects/spring-ai) and [Ollama](https://ollama.com/). The project showcases how to manage conversation sessions, persist short-term memory, and serve a lightweight web UI for interactive chatting with local LLMs.
 
@@ -122,5 +122,9 @@ The project includes MVC and integration tests:
 
 `ChatServiceIntegrationTest` assumes an Ollama instance is reachable at the configured base URL. The test automatically skips when the service is unavailable.
 
+## Other Projects
+* [OpenCode Telegram Bot](https://github.com/grinev/opencode-telegram-bot) — Telegram bot client for OpenCode CLI: run and monitor AI coding tasks from your phone while everything runs locally on your machine.
+
 ## License
 Distributed under the MIT License. See `LICENSE` for more information.
+
